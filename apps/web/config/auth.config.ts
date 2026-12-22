@@ -48,7 +48,7 @@ export const authOptions: AuthOptions = {
         token.name = user.name;
         token.email = user.email;
 
-        const JWT = generateToken(user.email, process.env.NEXTAUTH_SECRET!);
+        const JWT = generateToken(user.email);
         if (JWT.token) token.accessToken = JWT.token;
       }
       return token;

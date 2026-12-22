@@ -18,10 +18,10 @@
     "eslint": "^10.11.0"
   },
   "dependencies": {
+    "@repo/env-config": "workspace:*",
     "@repo/db-config": "workspace:*",
     "@repo/redis": "workspace:*",
     "@repo/utils": "workspace:*",
-    "dotenv": "^17.2.0",
     "socket.io": "^4.8.1"
   }
 }

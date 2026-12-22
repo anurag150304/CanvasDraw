@@ -1,36 +1,47 @@
+# Base
 FROM node:22-alpine AS base
 
 RUN apk add --no-cache libc6-compat
+
+ENV COREPACK_HOME=/opt/corepack
 RUN corepack enable
 
 WORKDIR /app
 
+
+# Prune the monorepo
 FROM base AS pruner
-RUN npm install -g turbo
+
+RUN npm install -g turbo@2
 
 COPY . .
 RUN turbo prune server --docker
 
 
-FROM base AS installer
+# Install dependencies and build
+FROM base AS builder
 
-COPY --from=pruner /app/out/json/ .
+COPY --from=pruner /app/out/json/ ./
 RUN pnpm install --frozen-lockfile
 
-COPY --from=pruner /app/out/full/ .
+COPY --from=pruner /app/out/full/ ./
 
 RUN pnpm run db:generate
-RUN pnpm turbo build --filter=server
+RUN pnpm exec turbo run build --filter=server...
 
-FROM node:22-alpine AS runner
 
-RUN apk add --no-cache libc6-compat
-RUN corepack enable
+# Production runtime
+FROM base AS runner
 
-WORKDIR /app
+ENV NODE_ENV=production
 
-COPY --from=installer /app .
+# Allow the non-root user to access Corepack's pnpm cache.
+RUN chmod -R a+rX /opt/corepack
+
+COPY --from=builder --chown=node:node /app/ ./
+
+USER node
 
 EXPOSE 3000
 
-CMD ["pnpm","--filter=server","start"]
+CMD ["pnpm", "--filter", "server", "start"]

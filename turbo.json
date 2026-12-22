@@ -1,14 +1,8 @@
 {
   "$schema": "https://v2-11-4.turborepo.dev/schema.json",
   "globalEnv": [
-    "PORT",
-    "NODE_ENV",
     "SOCKET_URL",
-    "REDIS_HOST",
-    "REDIS_PORT",
     "NEXTAUTH_URL",
-    "DATABASE_URL",
-    "REDIS_PASSWORD",
     "NEXTAUTH_SECRET"
   ],
   "ui": "tui",

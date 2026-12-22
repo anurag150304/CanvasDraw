@@ -1,12 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config({
-  path: "../../.env",
-  debug: true,
-  encoding: "utf8",
-  override: true,
-  quiet: true,
-});
-
+import { env } from "@repo/env-config";
 import { Redis } from "ioredis";
 
 const globalRedis = global as unknown as { redis: Redis };
@@ -14,9 +6,9 @@ const globalRedis = global as unknown as { redis: Redis };
 export const redisClient =
   globalRedis.redis ||
   new Redis({
-    host: process.env.REDIS_HOST!,
-    port: +process.env.REDIS_PORT!,
-    password: process.env.REDIS_PASSWORD!,
+    host: env.REDIS_HOST,
+    port: env.REDIS_PORT,
+    password: env.REDIS_PASSWORD,
   });
 
-if (process.env.NODE_ENV !== "production") globalRedis.redis = redisClient;
+if (env.NODE_ENV !== "production") globalRedis.redis = redisClient;

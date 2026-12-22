@@ -1,20 +1,14 @@
-import dotenv from "dotenv";
-dotenv.config({ path: "./.env" });
-dotenv.config({ path: "../.env" });
-dotenv.config({ path: "../../.env" });
-
 import { DefaultEventsMap, Server, Socket } from "socket.io";
 import { prisma as DB } from "@repo/db-config";
 import { validateToken } from "@repo/utils";
 import { redisClient } from "@repo/redis";
+import { env } from "@repo/env-config"
 
 interface UserSocket extends Socket {
   userId: string;
   name: string;
   email: string;
 }
-
-console.log(process.env);
 
 const rooms = new Map<string, UserSocket[]>(); // {roomId: [socket1, socket2, ...]}
 const globalIO = global as unknown as {
@@ -25,8 +19,8 @@ export const io =
   globalIO.io ||
   new Server({
     cors: {
-      origin: [process.env.NEXTAUTH_URL!],
-      methods: ["GET", "POST", "PUT", "DELETE"],
+      origin: env.NEXTAUTH_URL,
+      methods: env.SOCKET_ACCEPT_METHODS,
     },
     pingTimeout: 60_000,
   });
@@ -41,7 +35,7 @@ io.use(async (socket, next) => {
   if (blackListed) return next(new Error("Token blacklisted, Login again!"));
 
   try {
-    const { decoded, err } = validateToken(token, process.env.NEXTAUTH_SECRET!);
+    const { decoded, err } = validateToken(token, env.NEXTAUTH_SECRET!);
     if (err) throw err;
 
     const user = await DB.users.findFirst({ where: { email: decoded?.email } });
@@ -145,5 +139,4 @@ io.on("connection", (socket) => {
 });
 
 redisClient.on("connect", () => console.log("Connected to redis DB"));
-io.listen(Number(process.env.PORT) || 3000);
-if (process.env.NODE_ENV !== "production") globalIO.io = io;
+io.listen(Number(env.SOCKET_PORT) || 3000);

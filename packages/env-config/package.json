@@ -1,10 +1,9 @@
 {
-  "name": "@repo/zod-validations",
+  "name": "@repo/env-config",
   "version": "1.0.0",
   "description": "",
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",
-  "type": "module",
   "scripts": {
     "dev": "tsc",
     "build": "tsc"
@@ -12,9 +11,13 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "module",
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "zod": "^4.0.5"
+    "dotenv": "^18.0.10",
+    "@repo/typescript-config": "workspace:*"
+  },
+  "dependencies": {
+    "@repo/schemas": "workspace:*"
   },
   "exports": {
     ".": {

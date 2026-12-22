@@ -1,12 +1,13 @@
 import jwt, { JwtPayload } from "jsonwebtoken";
+import { env } from "@repo/env-config";
 
 interface JWTType extends JwtPayload {
   email: string;
 }
 
-export function generateToken(email: string, secretKey: string) {
+export function generateToken(email: string) {
   try {
-    const token = jwt.sign({ email }, secretKey);
+    const token = jwt.sign({ email }, env.NEXTAUTH_SECRET, { expiresIn: "7d" });
     return { token };
   } catch (err) {
     console.log((err as Error).message);

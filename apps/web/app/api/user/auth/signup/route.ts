@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { userSchema } from "@repo/zod-validations";
+import { userSchema } from "@repo/schemas";
 import { prisma as DB } from "@repo/db-config";
 import { errHandler } from "@repo/utils";
 import bcrypt from "bcrypt";

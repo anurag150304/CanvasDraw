@@ -1,7 +1,5 @@
-import dotenv from "dotenv";
-dotenv.config({ path: "../../.env" });
-
-import { defineConfig, env } from "prisma/config";
+import { env } from "@repo/env-config"
+import { defineConfig } from "prisma/config";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -9,6 +7,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    url: env.NODE_ENV == "production" ? env.PROD_DB_URL : env.LOCAL_DB_URL,
   },
 });
