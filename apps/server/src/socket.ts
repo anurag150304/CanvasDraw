@@ -14,7 +14,7 @@ interface UserSocket extends Socket {
   email: string;
 }
 
-console.log(process.env)
+console.log(process.env);
 
 const rooms = new Map<string, UserSocket[]>(); // {roomId: [socket1, socket2, ...]}
 const globalIO = global as unknown as {
