@@ -4,8 +4,8 @@ export const envSchema = z
   .object({
     NODE_ENV: z.enum(["development", "production", "test"]),
 
-    SOCKET_URL: z.url(),
-    SOCKET_PORT: z.coerce.number().default(3000),
+    SOCKET_URL: z.url().default("http://localhost:3000"),
+    PORT: z.coerce.number().default(3000),
     SOCKET_ACCEPT_METHODS: z
       .string()
       .transform((val) =>

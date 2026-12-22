@@ -139,4 +139,4 @@ io.on("connection", (socket) => {
 });
 
 redisClient.on("connect", () => console.log("Connected to redis DB"));
-io.listen(Number(env.SOCKET_PORT) || 3000);
+io.listen(Number(env.PORT) || 3000);
