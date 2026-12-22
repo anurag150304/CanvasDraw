@@ -14,7 +14,7 @@ interface UserSocket extends Socket {
 
 const rooms = new Map<string, UserSocket[]>(); // {roomId: [socket1, socket2, ...]}
 const globalIO = global as unknown as {
-  io: Server<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap, any>;
+  io: Server<DefaultEventsMap, DefaultEventsMap, DefaultEventsMap>;
 };
 
 export const io =
