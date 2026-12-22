@@ -1,4 +1,6 @@
 import dotenv from "dotenv";
+dotenv.config({ path: "./.env" });
+dotenv.config({ path: "../.env" });
 dotenv.config({ path: "../../.env" });
 
 import { DefaultEventsMap, Server, Socket } from "socket.io";
@@ -11,6 +13,8 @@ interface UserSocket extends Socket {
   name: string;
   email: string;
 }
+
+console.log(process.env)
 
 const rooms = new Map<string, UserSocket[]>(); // {roomId: [socket1, socket2, ...]}
 const globalIO = global as unknown as {
