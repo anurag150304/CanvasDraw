@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { UserSchema } from "@repo/schemas"
+import { UserSchema } from "@repo/schemas";
 
 export interface ButtonType {
   text: string;
