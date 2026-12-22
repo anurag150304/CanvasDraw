@@ -14,7 +14,6 @@
     "@repo/redis": "workspace:*",
     "@repo/utils": "workspace:*",
     "@repo/schemas": "workspace:*",
-    "@repo/env-config": "workspace:*",
     "axios": "^1.10.0",
     "bcrypt": "^6.0.0",
     "dotenv": "^17.2.0",
