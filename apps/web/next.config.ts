@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
     REDIS_PORT: process.env.REDIS_PORT,
     REDIS_PASSWORD: process.env.REDIS_PASSWORD,
     REDIS_HOST: process.env.REDIS_HOST,
-    NODE_ENV: process.env.NODE_ENV,
   },
 };
 
