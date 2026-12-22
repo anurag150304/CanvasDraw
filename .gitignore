@@ -32,10 +32,7 @@ build
 **/.next/
 
 # prisma
-packages/db-config/generated/
-packages/db-config/prisma.d.ts
-packages/db-config/prisma.d.ts.map
-packages/db-config/prisma.js
+packages/db-config/src/generated/
 
 # turbo
 .turbo
