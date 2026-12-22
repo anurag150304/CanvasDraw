@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { UserSchema } from "@repo/schemas"
 
 export interface ButtonType {
   text: string;
@@ -45,3 +46,5 @@ export interface AddsType {
   heading: string;
   text: string;
 }
+
+export type User = { id: string | number } & UserSchema;

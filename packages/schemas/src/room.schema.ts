@@ -5,3 +5,5 @@ export const roomSchema = z.object({
   roomId: z.string().min(1, { error: "Room Id is required!" }),
   adminId: z.string().min(1, { error: "Room creator is required!" }),
 });
+
+export type RoomSchema = z.infer<typeof roomSchema>;

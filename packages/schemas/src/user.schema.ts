@@ -25,3 +25,6 @@ export const loginSchema = z.object({
     .string({ error: "Password is required!" })
     .min(6, "Password must be at least 6 characters long"),
 });
+
+export type UserSchema = z.infer<typeof userSchema>;
+export type LoginSchema = z.infer<typeof loginSchema>;

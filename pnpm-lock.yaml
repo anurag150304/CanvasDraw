@@ -399,6 +399,10 @@ importers:
         version: link:../typescript-config
 
   packages/schemas:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@repo/typescript-config':
         specifier: workspace:*
@@ -419,9 +423,6 @@ importers:
       '@types/react':
         specifier: ^19.2.2
         version: 19.3.4
-      zod:
-        specifier: ^4.0.5
-        version: 4.6.7
 
   packages/typescript-config: {}
 
