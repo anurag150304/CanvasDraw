@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     SOCKET_URL: process.env.SOCKET_URL,
     NEXTAUTH_URL: process.env.NEXTAUTH_URL,
     NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
-  }
+  },
 };
 
 export default nextConfig;

@@ -12,7 +12,7 @@ WORKDIR /app
 # Prune the monorepo
 FROM base AS pruner
 
-RUN npm install -g turbo@2
+RUN npm install -g turbo
 
 COPY . .
 RUN turbo prune server --docker
