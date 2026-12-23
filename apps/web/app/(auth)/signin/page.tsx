@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Button from "@/components/Button";
 import Spinner from "@/components/Spinner";
 import { useToast } from "@/components/ToastProvider";
@@ -15,7 +14,6 @@ export default function Signin() {
     { email: "", password: "" },
   );
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const toast = useToast();
 
   const addData = (e: ChangeEvent<HTMLInputElement>) => {
@@ -23,6 +21,7 @@ export default function Signin() {
   };
 
   const signinUser = async () => {
+    if (loading) return;
     if (!data.email || !data.password) {
       toast.error("Email and password are required");
       return;
@@ -30,18 +29,26 @@ export default function Signin() {
 
     setLoading(true);
     try {
+      const callbackUrl =
+        new URLSearchParams(window.location.search).get("callbackUrl") ??
+        "/dashboard";
       const response = await signIn("credentials", {
         redirect: false,
+        callbackUrl,
         email: data.email,
         password: data.password,
       });
 
-      if (response?.error) {
-        toast.error(response.error);
-      } else {
-        toast.success("Logged in successfully");
-        router.push("/dashboard");
+      if (!response?.ok || response.error) {
+        toast.error(response?.error ?? "Unable to sign in. Please try again.");
+        return;
       }
+      toast.success("Logged in successfully");
+      window.location.assign(response.url ?? "/dashboard");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Unable to sign in. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
