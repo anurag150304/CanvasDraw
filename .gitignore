@@ -1,56 +1,44 @@
-# IDE/editor
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.npmrc
+
+# Build output and caches
+**/dist/
+**/build/
+**/.next/
+**/out/
+**/.turbo/
+**/coverage/
+**/.cache/
+**/.output/
+**/.vercel/
+*.tsbuildinfo
+
+# Generated Prisma client
+packages/db/src/generated/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor settings
 .vscode/
 .idea/
 *.sublime-workspace
 *.sublime-project
 
-# OS
+# Operating system files
 .DS_Store
 Thumbs.db
 ehthumbs.db
 desktop.ini
-
-# npm
-.npmrc
-
-# dependencies
-node_modules
-.pnp
-.pnp.js
-
-# testing
-coverage
-
-# next.js, build artifacts
-.next/
-out/
-build
-.swc/
-*.tsbuildinfo
-**/dist/
-**/build/
-**/.next/
-
-# prisma
-packages/db-config/src/generated/
-
-# turbo
-.turbo
-turbo.log*
-
-# debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# env files
-.env
-
-# keys, certs
-*.pem
-
-# cache, build outputs, and hosting
-.cache/
-.vercel/
-.output/
