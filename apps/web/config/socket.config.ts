@@ -7,13 +7,9 @@ export const InitializeSocket = (accessToken: string) => {
     extraHeaders: { Authorization: `Bearer ${accessToken}` },
   });
 
-  socket.on("connect", () => {
-    console.log("Connected to socket server:", socket?.id);
-  });
+  socket.on("connect", () => { });
 
-  socket.on("disconnect", () => {
-    console.log("Disconnected from socket server");
-  });
+  socket.on("disconnect", () => { });
 
   return () => {
     socket?.disconnect();

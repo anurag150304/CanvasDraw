@@ -4,18 +4,20 @@ import Spinner from "@/components/Spinner";
 import { useToast } from "@/components/ToastProvider";
 import { Session } from "next-auth";
 import Link from "next/link";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import axios from "axios";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Header({ session }: { session: Session | null }) {
   const [logout, isLogout] = useState<boolean>(false);
+  const { data: currentSession, status } = useSession();
+  const activeSession = status === "loading" ? session : currentSession;
   const router = useRouter();
   const toast = useToast();
 
   async function signoutUser() {
-    const token = session?.user.accessToken;
+    const token = activeSession?.user.accessToken;
     if (!token) return toast.error("Access token not found");
 
     isLogout(true);
@@ -23,17 +25,18 @@ export default function Header({ session }: { session: Session | null }) {
       await axios.get("/api/user/auth/signout", {
         headers: { Authorization: `Bearer ${token}` },
       });
-      signOut({ redirect: false });
+      await signOut({ redirect: false });
       toast.success("Signed out successfully");
-      router.push("/");
+      router.replace("/");
     } catch (err) {
       if (axios.isAxiosError(err)) {
         toast.error(err.response?.data?.message ?? err.message);
       } else {
         toast.error((err as Error).message);
       }
+    } finally {
+      isLogout(false);
     }
-    isLogout(false);
   }
   return (
     <header
@@ -63,7 +66,7 @@ export default function Header({ session }: { session: Session | null }) {
         </span>
         <h1 className="text-[#6b4def] font-semibold text-xl">CanvasDraw</h1>
       </Link>
-      {session?.user ? (
+      {activeSession?.user ? (
         <Button
           text={logout ? "Signing Out..." : "Sign Out"}
           icon={logout ? <Spinner size="sm" className="ml-2" /> : undefined}

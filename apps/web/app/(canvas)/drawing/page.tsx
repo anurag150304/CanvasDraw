@@ -98,7 +98,6 @@ function Canvas() {
           );
         })
         .catch((err) => {
-          console.log(err);
           toast.error(err.response?.data?.error ?? "Failed to load canvas");
         });
     }

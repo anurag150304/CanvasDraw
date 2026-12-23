@@ -1,5 +1,3 @@
-"use server";
-
 import { GoArrowRight, GoVideo } from "react-icons/go";
 import { authOptions } from "@/config/auth.config";
 import { AddsType } from "@repo/types";

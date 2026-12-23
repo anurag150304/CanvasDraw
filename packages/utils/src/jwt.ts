@@ -10,7 +10,6 @@ export function generateToken(email: string) {
     const token = jwt.sign({ email }, env.NEXTAUTH_SECRET, { expiresIn: "7d" });
     return { token };
   } catch (err) {
-    console.log((err as Error).message);
     return { err };
   }
 }
@@ -20,7 +19,6 @@ export function validateToken(token: string, secretKey: string) {
     const decoded = jwt.verify(token, secretKey);
     return { decoded: decoded as JWTType };
   } catch (err) {
-    console.log((err as Error).message);
     return { err };
   }
 }
