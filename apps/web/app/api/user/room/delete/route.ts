@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma as DB } from "@repo/db-config";
+import { prisma as DB } from "@repo/db";
 import { errHandler } from "@repo/utils";
 
 export async function DELETE(req: NextRequest) {

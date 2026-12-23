@@ -1,9 +1,10 @@
 import { DataType, Shapes } from "@repo/types";
 import { io, Socket } from "socket.io-client";
+import env from "@repo/env"
 
 export let socket: Socket | null = null;
 export const InitializeSocket = (accessToken: string) => {
-  socket = io(process.env.SOCKET_URL, {
+  socket = io(env.SOCKET_URL, {
     extraHeaders: { Authorization: `Bearer ${accessToken}` },
   });
 

@@ -1,7 +1,7 @@
 import { errHandler } from "@repo/utils";
 import { NextRequest, NextResponse } from "next/server";
 import { roomSchema } from "@repo/schemas";
-import { prisma as DB } from "@repo/db-config";
+import { prisma as DB } from "@repo/db";
 
 export async function POST(req: NextRequest) {
   try {

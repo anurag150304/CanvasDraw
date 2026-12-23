@@ -1,5 +1,5 @@
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { env } from "@repo/env-config";
+import { env } from "@repo/env";
 
 interface JWTType extends JwtPayload {
   email: string;

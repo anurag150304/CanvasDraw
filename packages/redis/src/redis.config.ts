@@ -1,4 +1,4 @@
-import { env } from "@repo/env-config";
+import { env } from "@repo/env";
 import { Redis } from "ioredis";
 
 const globalRedis = global as unknown as { redis: Redis };

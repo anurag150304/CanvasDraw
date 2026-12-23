@@ -1,5 +1,5 @@
 {
-  "name": "@repo/env-config",
+  "name": "@repo/env",
   "version": "1.0.0",
   "description": "",
   "types": "./dist/index.d.ts",
@@ -14,7 +14,7 @@
   "type": "module",
   "devDependencies": {
     "dotenv": "^18.0.10",
-    "@repo/typescript-config": "workspace:*"
+    "@repo/typescript": "workspace:*"
   },
   "dependencies": {
     "@repo/schemas": "workspace:*"

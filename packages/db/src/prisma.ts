@@ -1,4 +1,4 @@
-import { env } from "@repo/env-config";
+import { env } from "@repo/env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./generated/client/client.js";
 

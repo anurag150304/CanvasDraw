@@ -13,13 +13,13 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@repo/eslint": "workspace:*",
+    "@repo/typescript": "workspace:*",
     "eslint": "^10.11.0"
   },
   "dependencies": {
-    "@repo/env-config": "workspace:*",
-    "@repo/db-config": "workspace:*",
+    "@repo/env": "workspace:*",
+    "@repo/db": "workspace:*",
     "@repo/redis": "workspace:*",
     "@repo/utils": "workspace:*",
     "socket.io": "^4.8.1"

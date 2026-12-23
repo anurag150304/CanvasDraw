@@ -10,10 +10,11 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@repo/db-config": "workspace:*",
+    "@repo/db": "workspace:*",
     "@repo/redis": "workspace:*",
     "@repo/utils": "workspace:*",
     "@repo/schemas": "workspace:*",
+    "@repo/env": "workspace:*",
     "axios": "^1.10.0",
     "bcrypt": "^6.0.0",
     "dotenv": "^17.2.0",
@@ -28,8 +29,8 @@
   },
   "devDependencies": {
     "@repo/types": "workspace:*",
-    "@repo/eslint-config": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@repo/eslint": "workspace:*",
+    "@repo/typescript": "workspace:*",
     "@types/bcrypt": "^5.0.2",
     "@types/node": "^22.15.30",
     "@types/react": "19.2.17",

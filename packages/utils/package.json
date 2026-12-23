@@ -13,11 +13,11 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
+    "@repo/typescript": "workspace:*",
     "@types/jsonwebtoken": "^9.0.10"
   },
   "dependencies": {
-    "@repo/env-config": "workspace:*",
+    "@repo/env": "workspace:*",
     "jsonwebtoken": "^9.0.2"
   },
   "exports": {

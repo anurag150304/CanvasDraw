@@ -1,8 +1,8 @@
 import { DefaultEventsMap, Server, Socket } from "socket.io";
-import { prisma as DB } from "@repo/db-config";
+import { prisma as DB } from "@repo/db";
 import { validateToken } from "@repo/utils";
 import { redisClient } from "@repo/redis";
-import { env } from "@repo/env-config";
+import { env } from "@repo/env";
 
 interface UserSocket extends Socket {
   userId: string;

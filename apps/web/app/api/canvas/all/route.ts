@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { errHandler } from "@repo/utils";
-import { prisma as DB } from "@repo/db-config";
+import { prisma as DB } from "@repo/db";
 
 export async function GET(req: NextRequest) {
   try {

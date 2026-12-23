@@ -9,7 +9,7 @@
   "license": "ISC",
   "devDependencies": {
     "@repo/schemas": "workspace:*",
-    "@repo/typescript-config": "workspace:*",
+    "@repo/typescript": "workspace:*",
     "@types/react": "^19.2.2"
   },
   "exports": {

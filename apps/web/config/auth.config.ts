@@ -1,7 +1,8 @@
 import CredentialsProvider from "next-auth/providers/credentials";
-import { prisma as DB } from "@repo/db-config";
+import { prisma as DB } from "@repo/db";
 import { generateToken } from "@repo/utils";
 import { AuthOptions } from "next-auth";
+import env from "@repo/env"
 import bcrypt from "bcrypt";
 
 export const authOptions: AuthOptions = {
@@ -71,5 +72,5 @@ export const authOptions: AuthOptions = {
     strategy: "jwt",
     maxAge: 7 * 24 * 60 * 60,
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: env.NEXTAUTH_SECRET,
 };
