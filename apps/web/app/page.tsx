@@ -1,7 +1,5 @@
 import { GoArrowRight, GoVideo } from "react-icons/go";
-import { authOptions } from "@/config/auth.config";
 import { AddsType } from "@repo/types";
-import { getServerSession } from "next-auth";
 import Header from "@/components/Header";
 import Button from "@/components/Button";
 import Image from "next/image";
@@ -21,8 +19,7 @@ import Footer from "@/components/Footer";
 import { FiArrowRight } from "react-icons/fi";
 import { Fragment } from "react";
 
-export default async function Page() {
-  const session = await getServerSession(authOptions);
+export default function Page() {
   const adds: AddsType[] = [
     {
       icon: <LuPencil className="text-xl" />,
@@ -73,7 +70,7 @@ export default async function Page() {
 
   return (
     <>
-      <Header session={session} />
+      <Header />
       <main className="px-5 py-20 cursor-default flex flex-col justify-start items-center gap-36">
         <section className="w-full flex flex-row justify-center items-center gap-4">
           <div className="w-1/2 h-fit flex flex-col justify-center items-start gap-8">

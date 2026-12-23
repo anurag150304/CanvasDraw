@@ -1,7 +1,7 @@
 "use client";
 
 import axios from "axios";
-import { SessionProvider, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { addExistingShapes } from "@/canvas/draw";
 import { Shapes } from "@repo/types";
@@ -17,11 +17,9 @@ import { useToast } from "@/components/ToastProvider";
 
 export default function CanvasPage() {
   return (
-    <SessionProvider>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Canvas />
-      </Suspense>
-    </SessionProvider>
+    <Suspense fallback={<div>Loading...</div>}>
+      <Canvas />
+    </Suspense>
   );
 }
 

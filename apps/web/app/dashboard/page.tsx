@@ -1,7 +1,7 @@
 "use client";
 
 import { LuCopy, LuLogIn, LuPlus, LuSparkles, LuTrash2 } from "react-icons/lu";
-import { SessionProvider, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { ChangeEvent, useEffect, useState } from "react";
 import { useToast } from "@/components/ToastProvider";
 import { FiArrowRight } from "react-icons/fi";
@@ -13,11 +13,7 @@ import Header from "@/components/Header";
 import Button from "@/components/Button";
 
 export default function Dashboard() {
-  return (
-    <SessionProvider>
-      <ClientDashboard />
-    </SessionProvider>
-  );
+  return <ClientDashboard />;
 }
 
 type Room = { name: string; roomId: string; adminId?: string };
@@ -166,7 +162,7 @@ function ClientDashboard() {
 
   return (
     <>
-      <Header session={session.data} />
+      <Header />
       <main className="min-h-[calc(100vh-73px)] cursor-default px-5 py-12 text-white md:py-16">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
           <section className="flex flex-col gap-6">

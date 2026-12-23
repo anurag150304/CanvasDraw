@@ -2,22 +2,20 @@
 import Button from "@/components/Button";
 import Spinner from "@/components/Spinner";
 import { useToast } from "@/components/ToastProvider";
-import { Session } from "next-auth";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
 import axios from "axios";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function Header({ session }: { session: Session | null }) {
+export default function Header() {
   const [logout, isLogout] = useState<boolean>(false);
   const { data: currentSession, status } = useSession();
-  const activeSession = status === "loading" ? session : currentSession;
   const router = useRouter();
   const toast = useToast();
 
   async function signoutUser() {
-    const token = activeSession?.user.accessToken;
+    const token = currentSession?.user.accessToken;
     if (!token) return toast.error("Access token not found");
 
     isLogout(true);
@@ -38,6 +36,9 @@ export default function Header({ session }: { session: Session | null }) {
       isLogout(false);
     }
   }
+  const isAuthenticated =
+    status === "authenticated" && Boolean(currentSession?.user);
+
   return (
     <header
       className="sticky top-0 z-50 flex flex-row justify-between items-center gap-4 p-4 border-b border-b-[#ffffff28]"
@@ -66,55 +67,56 @@ export default function Header({ session }: { session: Session | null }) {
         </span>
         <h1 className="text-[#6b4def] font-semibold text-xl">CanvasDraw</h1>
       </Link>
-      {activeSession?.user ? (
-        <Button
-          text={logout ? "Signing Out..." : "Sign Out"}
-          icon={logout ? <Spinner size="sm" className="ml-2" /> : undefined}
-          textSize="text-sm"
-          textColor="text-[#6b4def]"
-          fontWeignt="font-semibold"
-          borderLine="border-2"
-          borderColor="border-[#6b4def]"
-          Vpad="py-2"
-          Hpad="px-3"
-          radius="rounded-lg"
-          className="hover:bg-[#6b4def] hover:text-white transition-all"
-          onClick={signoutUser}
-        />
-      ) : (
-        <div className="flex flex-row justify-center items-center gap-3">
-          <Link href="/signin">
-            <Button
-              text="Sign In"
-              textSize="text-sm"
-              textColor="text-[#6b4def]"
-              fontWeignt="font-semibold"
-              borderLine="border-2"
-              borderColor="border-[#6b4def]"
-              Vpad="py-2"
-              Hpad="px-3"
-              radius="rounded-lg"
-              className="hover:bg-[#6b4def] hover:text-white transition-all"
-            />
-          </Link>
+      {status !== "loading" &&
+        (isAuthenticated ? (
+          <Button
+            text={logout ? "Signing Out..." : "Sign Out"}
+            icon={logout ? <Spinner size="sm" className="ml-2" /> : undefined}
+            textSize="text-sm"
+            textColor="text-[#6b4def]"
+            fontWeignt="font-semibold"
+            borderLine="border-2"
+            borderColor="border-[#6b4def]"
+            Vpad="py-2"
+            Hpad="px-3"
+            radius="rounded-lg"
+            className="hover:bg-[#6b4def] hover:text-white transition-all"
+            onClick={signoutUser}
+          />
+        ) : (
+          <div className="flex flex-row justify-center items-center gap-3">
+            <Link href="/signin">
+              <Button
+                text="Sign In"
+                textSize="text-sm"
+                textColor="text-[#6b4def]"
+                fontWeignt="font-semibold"
+                borderLine="border-2"
+                borderColor="border-[#6b4def]"
+                Vpad="py-2"
+                Hpad="px-3"
+                radius="rounded-lg"
+                className="hover:bg-[#6b4def] hover:text-white transition-all"
+              />
+            </Link>
 
-          <Link href="/signup">
-            <Button
-              text="Sign Up"
-              textSize="text-sm"
-              textColor="text-[#fff]"
-              fontWeignt="font-semibold"
-              backgroundColor="bg-[#6b4def]"
-              borderLine="border-2"
-              borderColor="border-[#6b4def]"
-              Vpad="py-2"
-              Hpad="px-3"
-              radius="rounded-lg"
-              className="hover:bg-[#6147d6] hover:text-white transition-all"
-            />
-          </Link>
-        </div>
-      )}
+            <Link href="/signup">
+              <Button
+                text="Sign Up"
+                textSize="text-sm"
+                textColor="text-[#fff]"
+                fontWeignt="font-semibold"
+                backgroundColor="bg-[#6b4def]"
+                borderLine="border-2"
+                borderColor="border-[#6b4def]"
+                Vpad="py-2"
+                Hpad="px-3"
+                radius="rounded-lg"
+                className="hover:bg-[#6147d6] hover:text-white transition-all"
+              />
+            </Link>
+          </div>
+        ))}
     </header>
   );
 }
