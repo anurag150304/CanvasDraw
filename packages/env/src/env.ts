@@ -13,14 +13,15 @@ const loadEnv = (): EnvSchema => {
 
   const parsedEnv = envSchema.safeParse(process.env);
   const { data, success, error } = parsedEnv;
+  const nodeEnv = process.env.NODE_ENV || "development";
 
-  if (!success) {
+  if (nodeEnv == "development" && !success) {
     const errors = Object.keys(error.flatten().fieldErrors);
     console.error("Check & fix these ENVs: ", JSON.stringify(errors, null, 2));
     process.exit(1);
   }
 
-  cachedEnv = data;
+  cachedEnv = data!;
   return cachedEnv;
 };
 
