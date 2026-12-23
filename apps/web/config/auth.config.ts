@@ -2,7 +2,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma as DB } from "@repo/db";
 import { generateToken } from "@repo/utils";
 import { AuthOptions } from "next-auth";
-import env from "@repo/env"
+import env from "@repo/env";
 import bcrypt from "bcrypt";
 
 export const authOptions: AuthOptions = {

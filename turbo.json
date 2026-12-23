@@ -3,7 +3,11 @@
   "globalEnv": [
     "SOCKET_URL",
     "NEXTAUTH_URL",
-    "NEXTAUTH_SECRET"
+    "NEXTAUTH_SECRET",
+    "DATABASE_URL",
+    "REDIS_PORT",
+    "REDIS_PASSWORD",
+    "REDIS_HOST"
   ],
   "ui": "tui",
   "tasks": {
